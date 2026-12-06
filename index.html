@@ -66,7 +66,7 @@ footer{margin-top:2rem;color:var(--soft);font-size:.95rem;font-style:italic;bord
 <nav class="top" aria-label="Pagine"><a href="#home" id="n-home">Home</a><a href="#scrivi" id="n-scrivi">Scrivi una voce</a></nav>
 <div class="cols">
 <main>
-<p class="note" id="nota">Le voci qui sotto sono esempi: sostituiscile con le tue.</p>
+<p class="note" id="nota"></p>
 <div id="feed"></div>
 <div id="ed" class="ed" hidden>
 <h2>Scrivi una voce</h2>
@@ -86,9 +86,13 @@ Basta osservare che $\left(\sqrt{x}-\tfrac{1}{\sqrt{x}}\right)^2\ge 0$, cioè $x
 <p class="hint tex2jax_ignore">Formule nel testo: tra due dollari, per esempio $x^2$. Formule su riga propria: tra doppio dollaro. Una riga vuota separa i paragrafi, “&gt; ” apre una citazione, **grassetto** e *corsivo* funzionano, e [[soluzione]] su una riga nasconde ciò che segue in un riquadro a scomparsa.</p>
 <h3>Anteprima</h3>
 <div class="prev" id="e-p"></div>
-<div class="row"><button class="btn" id="e-s" type="button">Salva in questo browser</button><button class="btn" id="e-c" type="button">Mostra il codice per il sito</button></div>
+<div class="row"><button class="btn" id="e-s" type="button">Salva in questo browser</button><button class="btn" id="e-c" type="button">Pubblica sul sito</button></div>
 <p class="hint" id="e-m" role="status"></p>
-<textarea id="e-o" class="tex2jax_ignore" readonly hidden style="min-height:7rem"></textarea>
+<details id="e-gh"><summary>Collegamento a GitHub (una volta per dispositivo)</summary>
+<p class="hint">Su GitHub vai in Settings, Developer settings, Personal access tokens, Fine-grained tokens, Generate new token. In "Repository access" scegli solo giovannilaginestra.github.io; in "Permissions" imposta Contents su Read and write. Incolla qui il token: resta in questo browser.</p>
+<label for="e-k">Token</label><input id="e-k" type="password" autocomplete="off" placeholder="github_pat_...">
+<div class="row"><button class="btn" id="e-ks" type="button">Salva token</button><button class="btn" id="e-kd" type="button">Rimuovi token</button></div>
+</details>
 </div>
 </main>
 <aside>
@@ -102,23 +106,7 @@ Basta osservare che $\left(\sqrt{x}-\tfrac{1}{\sqrt{x}}\right)^2\ge 0$, cioè $x
 <script>
 var R=String.raw;
 var rub=[{id:"pensieri",n:"Pensieri"},{id:"film",n:"Film"},{id:"problemi",n:"Matematica e fisica"},{id:"viaggi",n:"Viaggi e locali"},{id:"musica",n:"Musica"}];
-var post=[{"id":"v1796061691575","t":"Un errore, una nuova vita","d":"2026-11-30","r":"pensieri","g":[],"b":"A volte mi sento un disertore, a volte sento che invece è proprio questa la strada che avrei dovuto prendere.\nEro stato formato come l'alunno ideale. Una crescita rapida e incredibile per il liceo del mio paese, per il mio professore di matematica e fisica. Al terzo anno avevo già deciso che mi sarei iscritto alla facoltà di Scienze, matematica o fisica.\nPoi tutto è cambiato dopo un fatidico incidente in auto. Non riuscivo più a capire chi fossi. Alcune idee strane si erano fatte strada dentro me: l'ingegneria, la ricchezza, la bella vita. Cose che fino a qualche mese prima non erano mai penetrate nella mia mente dedita a teoremi, dimostrazioni, esercizi. "},
-{id:"p1",t:"Spiegare è un modo di capire",d:"2026-11-08",r:"pensieri",g:["scrittura"],b:`Ogni volta che cerco di spiegare un argomento in modo semplice mi accorgo di quali pezzi non avevo davvero capito. Il quaderno serve anche a questo: scrivere per mettere ordine.`},
-{id:"p2",t:"La somma dei primi n numeri dispari",d:"2026-11-05",r:"problemi",g:["induzione","biennio"],b:R`Dimostra che $1+3+5+\dots+(2n-1)=n^2$.
-
-[[soluzione]]
-Per induzione. Per $n=1$ vale $1=1^2$. Se è vero per $n$, allora
-$$1+3+\dots+(2n-1)+(2n+1)=n^2+2n+1=(n+1)^2,$$
-quindi è vero anche per $n+1$.`},
-{id:"p3",t:"Interstellar",d:"2026-11-02",r:"film",g:["fantascienza"],v:"4/5",b:`Una storia che usa la relatività come motore emotivo. La scena vicino al buco nero resta quella che rivedrei subito.`},
-{id:"p4",t:"Il periodo di un pendolo",d:"2026-10-28",r:"problemi",g:["meccanica","oscillazioni"],b:R`Un pendolo semplice di lunghezza $L$ oscilla con ampiezza piccola. Trova il periodo.
-
-[[soluzione]]
-Per angoli piccoli $\sin\theta\approx\theta$ e l’equazione del moto diventa $\ddot\theta=-\tfrac{g}{L}\,\theta$, un moto armonico con pulsazione $\omega=\sqrt{g/L}$. Quindi
-$$T=2\pi\sqrt{\frac{L}{g}}.$$`},
-{id:"p5",t:"Nome del posto visitato",d:"2026-10-20",r:"viaggi",g:["milano"],v:"4/5",b:`Cosa ho visto, cosa mi ha sorpreso, un consiglio pratico per chi ci va.`},
-{id:"p6",t:"Disco del momento",d:"2026-10-12",r:"musica",g:["ascolti"],b:`Come l’ho scoperto, perché lo ascolto in loop, il brano da cui partire.`}
-];
+var post=[];
 var KEY="quaderno-bozze";
 function carica(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return[]}}
 function salva(a){try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch(e){return false}}
@@ -149,7 +137,7 @@ function slug(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,"-")}
 function vista(){
   var h=(location.hash||"#home").slice(1),a=tutti();lateral(a);
   var scrivi=h==="scrivi";
-  $("ed").hidden=!scrivi;$("feed").hidden=scrivi;$("nota").hidden=scrivi;
+  $("ed").hidden=!scrivi;$("feed").hidden=scrivi;$("nota").hidden=scrivi||!$("nota").textContent;
   $("n-home").toggleAttribute("aria-current",!scrivi);if(!scrivi)$("n-home").setAttribute("aria-current","page");else $("n-home").removeAttribute("aria-current");
   if(scrivi)$("n-scrivi").setAttribute("aria-current","page");else $("n-scrivi").removeAttribute("aria-current");
   if(scrivi){anteprima();return}
@@ -169,9 +157,35 @@ function voce(){var t=$("e-t").value.trim()||"Senza titolo",g=$("e-g").value.spl
 function anteprima(){$("e-p").innerHTML=fmt($("e-b").value);tex($("e-p"))}
 $("e-b").addEventListener("input",anteprima);
 $("e-s").addEventListener("click",function(){var a=carica(),o=voce();o.local=true;a.push(o);$("e-m").textContent=salva(a)?"Voce salvata in questo browser. La trovi nella Home.":"Questo browser non permette di salvare."});
-$("e-c").addEventListener("click",function(){var o=$("e-o");o.value=JSON.stringify(voce());o.hidden=false;o.select();$("e-m").textContent="Copia questo codice e mandamelo in chat: lo aggiungo al sito in modo che lo vedano tutti.";try{navigator.clipboard.writeText(o.value)}catch(e){}});
+var API="https://api.github.com/repos/giovannilaginestra/giovannilaginestra.github.io/contents/posts.json",TK="gh-token";
+function tk(){try{return localStorage.getItem(TK)||""}catch(e){return""}}
+function b64e(s){var b=new TextEncoder().encode(s),r="";for(var i=0;i<b.length;i+=8192)r+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(r)}
+function b64d(s){var r=atob(s.replace(/\s/g,"")),b=new Uint8Array(r.length);for(var i=0;i<r.length;i++)b[i]=r.charCodeAt(i);return new TextDecoder().decode(b)}
+function hdr(t){return{"Authorization":"Bearer "+t,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}}
+async function pubblica(o,t,retry){
+  var g=await fetch(API+"?ref=main&t="+Date.now(),{headers:hdr(t),cache:"no-store"});
+  if(!g.ok)throw new Error("lettura "+g.status);
+  var j=await g.json(),arr=JSON.parse(b64d(j.content));
+  if(arr.some(function(p){return p.id===o.id}))return;
+  arr.push(o);
+  var txt="[\n"+arr.map(function(p){return JSON.stringify(p)}).join(",\n")+"\n]\n";
+  var p=await fetch(API,{method:"PUT",headers:Object.assign({"Content-Type":"application/json"},hdr(t)),body:JSON.stringify({message:"Nuova voce: "+o.t,content:b64e(txt),sha:j.sha,branch:"main"})});
+  if(p.status===409&&!retry)return pubblica(o,t,true);
+  if(!p.ok)throw new Error("scrittura "+p.status);
+}
+$("e-c").addEventListener("click",async function(){
+  var t=tk(),b=$("e-c");
+  if(!t){$("e-gh").open=true;$("e-m").textContent="Prima salva il token GitHub qui sotto: si fa una volta sola.";return}
+  b.disabled=true;$("e-m").textContent="Pubblico...";
+  var o=voce();
+  try{await pubblica(o,t);post.push(o);$("e-m").textContent="Pubblicata. Per tutti sarà online tra circa un minuto; qui la vedi subito nella Home."}
+  catch(e){$("e-m").textContent="Pubblicazione non riuscita ("+e.message+"). Controlla che il token abbia accesso a questo repository, con Contents in lettura e scrittura."}
+  b.disabled=false;
+});
+$("e-ks").addEventListener("click",function(){var v=$("e-k").value.trim();if(!v)return;try{localStorage.setItem(TK,v);$("e-k").value="";$("e-m").textContent="Token salvato su questo dispositivo."}catch(e){$("e-m").textContent="Questo browser non permette di salvare il token."}});
+$("e-kd").addEventListener("click",function(){try{localStorage.removeItem(TK)}catch(e){}$("e-m").textContent="Token rimosso da questo dispositivo."});
 window.addEventListener("hashchange",vista);
-vista();
+fetch("posts.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(a){post=a}).catch(function(){$("nota").textContent="Non riesco a caricare le voci: riprova tra poco."}).then(vista);
 </script>
 </body>
 </html>
