@@ -55,6 +55,10 @@ aside li{padding:.1rem 0;font-size:1rem}
 .prev{border:1.5px dashed var(--soft);padding:.5rem 1.1rem;margin-top:.5rem;max-width:40rem}
 .hint{font-size:.95rem;color:var(--soft);max-width:38rem}
 footer{margin-top:2rem;color:var(--soft);font-size:.95rem;font-style:italic;border-top:6px double var(--brass);padding-top:1rem}
+.del{margin:1.1rem 0 0;font-size:.95rem;color:var(--soft)}
+.btn.danger{border-color:var(--claret);color:var(--claret)}
+.btn.danger:hover{background:var(--claret);color:var(--paper)}
+.del .btn{margin-right:.5rem}
 [hidden]{display:none!important}
 </style>
 <script>window.MathJax={tex:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},svg:{fontCache:"global"}};</script>
@@ -148,7 +152,7 @@ function vista(){
   var o=tit?"<p class=\"feedtitle\">"+esc(tit)+" &nbsp; <a href=\"#home\">Tutte le voci</a></p>":"";
   if(!f.length)o+="<p>Nessuna voce qui, per ora.</p>";
   f.forEach(function(p){
-    o+="<article><h2>"+esc(p.t)+"</h2><p class=\"meta\">"+data(p.d)+" in <a href=\"#r-"+p.r+"\">"+nomeR(p.r)+"</a>"+((p.g&&p.g.length)?" | Tag: "+p.g.map(function(t){return "<a href=\"#t-"+slug(t)+"\">"+esc(t)+"</a>"}).join(", "):"")+(p.v?" | <span class=\"voto\">Voto "+esc(p.v)+"</span>":"")+(p.local?" | Bozza visibile solo in questo browser":"")+"</p>"+fmt(p.b)+"</article>";
+    o+="<article><h2>"+esc(p.t)+"</h2><p class=\"meta\">"+data(p.d)+" in <a href=\"#r-"+p.r+"\">"+nomeR(p.r)+"</a>"+((p.g&&p.g.length)?" | Tag: "+p.g.map(function(t){return "<a href=\"#t-"+slug(t)+"\">"+esc(t)+"</a>"}).join(", "):"")+(p.v?" | <span class=\"voto\">Voto "+esc(p.v)+"</span>":"")+(p.local?" | Bozza visibile solo in questo browser":"")+"</p>"+fmt(p.b)+delbox(p)+"</article>";
   });
   $("feed").innerHTML=o;tex($("feed"));
 }
@@ -184,6 +188,41 @@ $("e-c").addEventListener("click",async function(){
 });
 $("e-ks").addEventListener("click",function(){var v=$("e-k").value.trim();if(!v)return;try{localStorage.setItem(TK,v);$("e-k").value="";$("e-m").textContent="Token salvato su questo dispositivo."}catch(e){$("e-m").textContent="Questo browser non permette di salvare il token."}});
 $("e-kd").addEventListener("click",function(){try{localStorage.removeItem(TK)}catch(e){}$("e-m").textContent="Token rimosso da questo dispositivo."});
+function delbox(p){if(!p.local&&!tk())return"";return'<p class="del"><button class="btn danger" type="button" data-del="'+String(p.id).replace(/"/g,"&quot;")+'">Elimina questa voce</button></p>'}
+async function elimina(id,titolo,t,retry){
+  var g=await fetch(API+"?ref=main&t="+Date.now(),{headers:hdr(t),cache:"no-store"});
+  if(!g.ok)throw new Error("lettura "+g.status);
+  var j=await g.json(),arr=JSON.parse(b64d(j.content));
+  var n=arr.filter(function(p){return p.id!==id});
+  if(n.length===arr.length)return;
+  var txt="[\n"+n.map(function(p){return JSON.stringify(p)}).join(",\n")+"\n]\n";
+  var p=await fetch(API,{method:"PUT",headers:Object.assign({"Content-Type":"application/json"},hdr(t)),body:JSON.stringify({message:"Elimina voce: "+titolo,content:b64e(txt),sha:j.sha,branch:"main"})});
+  if(p.status===409&&!retry)return elimina(id,titolo,t,true);
+  if(!p.ok)throw new Error("scrittura "+p.status);
+}
+function avviso(m){var n=$("nota");n.textContent=m;n.hidden=false;setTimeout(function(){if(n.textContent===m){n.textContent="";n.hidden=true}},8000)}
+$("feed").addEventListener("click",async function(e){
+  var b=e.target.closest("[data-del],[data-ok],[data-no]");if(!b)return;
+  var box=b.closest(".del");
+  if(b.hasAttribute("data-del")){
+    box.innerHTML='Eliminare questa voce? <button class="btn danger" type="button" data-ok="'+b.getAttribute("data-del").replace(/"/g,"&quot;")+'">S\u00ec, elimina</button><button class="btn" type="button" data-no="1">Annulla</button>';
+    return;
+  }
+  if(b.hasAttribute("data-no")){vista();return}
+  var id=b.getAttribute("data-ok");
+  var bozze=carica(),loc=bozze.some(function(p){return p.id===id});
+  if(loc){salva(bozze.filter(function(p){return p.id!==id}));vista();avviso("Bozza eliminata da questo browser.");return}
+  var t=tk();if(!t){avviso("Per eliminare una voce pubblicata serve il token GitHub: salvalo in \u201cScrivi una voce\u201d.");vista();return}
+  var voceP=post.filter(function(p){return p.id===id})[0],titolo=voceP?voceP.t:id;
+  box.textContent="Elimino...";
+  try{
+    await elimina(id,titolo,t);
+    post=post.filter(function(p){return p.id!==id});
+    vista();avviso("Voce eliminata. Per tutti sparir\u00e0 tra circa un minuto.");
+  }catch(err){
+    vista();avviso("Eliminazione non riuscita ("+err.message+"). Controlla che il token abbia Contents in lettura e scrittura su questo repository.");
+  }
+});
 window.addEventListener("hashchange",vista);
 fetch("posts.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(a){post=a}).catch(function(){$("nota").textContent="Non riesco a caricare le voci: riprova tra poco."}).then(vista);
 </script>
