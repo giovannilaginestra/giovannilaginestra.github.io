@@ -167,7 +167,7 @@ function fmt(src){
   return h.replace(/\u0000(\d+)\u0000/g,function(_,i){return m[i]});
 }
 function tex(el){if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el])}
-function data(d){return new Date(d+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"})}
+function data(d){if(/^\d{4}-\d{2}$/.test(d))return mese(d);return new Date(d+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"})}
 function mese(k){var p=k.split("-");return new Date(+p[0],+p[1]-1,15).toLocaleDateString("it-IT",{month:"long",year:"numeric"})}
 function nomeR(id){return rub.filter(function(r){return r.id===id})[0].n}
 var $=function(i){return document.getElementById(i)};
