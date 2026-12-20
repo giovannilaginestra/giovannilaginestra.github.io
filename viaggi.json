@@ -1,10 +1,11 @@
 [
-{"id": "t2012santiago", "n": "Cammino di Santiago (giugno-luglio)", "la": 42.8782, "lo": -8.5448, "d": "2012-06", "p": "Spagna"},
-{"id": "t2016barcellona", "n": "Barcellona", "la": 41.3874, "lo": 2.1686, "d": "2016-04", "p": "Spagna"},
-{"id": "t2018zurigo", "n": "Zurigo", "la": 47.3769, "lo": 8.5417, "d": "2018-02", "p": "Svizzera"},
-{"id": "t2018marsiglia", "n": "Marsiglia", "la": 43.2965, "lo": 5.3698, "d": "2018-03", "p": "Francia"},
-{"id": "t2018nizza", "n": "Nizza", "la": 43.7102, "lo": 7.262, "d": "2018-03", "p": "Francia"},
-{"id": "t2018londra", "n": "Londra", "la": 51.5074, "lo": -0.1278, "d": "2018-06", "p": "Regno Unito"},
-{"id": "t2024londra", "n": "Londra", "la": 51.5074, "lo": -0.1278, "d": "2024-04", "p": "Regno Unito"},
-{"id": "t2024stoccolma", "n": "Stoccolma", "la": 59.3293, "lo": 18.0686, "d": "2024-07", "p": "Svezia"}
+{"id":"t2012santiago","n":"Cammino di Santiago (giugno-luglio)","la":42.8782,"lo":-8.5448,"d":"2012-06","p":"Spagna"},
+{"id":"t2016barcellona","n":"Barcellona","la":41.3874,"lo":2.1686,"d":"2016-04","p":"Spagna"},
+{"id":"t2018zurigo","n":"Zurigo","la":47.3769,"lo":8.5417,"d":"2018-02","p":"Svizzera"},
+{"id":"t2018marsiglia","n":"Marsiglia","la":43.2965,"lo":5.3698,"d":"2018-03","p":"Francia"},
+{"id":"t2018nizza","n":"Nizza","la":43.7102,"lo":7.262,"d":"2018-03","p":"Francia"},
+{"id":"t2018londra","n":"Londra","la":51.5074,"lo":-0.1278,"d":"2018-06","p":"Regno Unito"},
+{"id":"t2024londra","n":"Londra","la":51.5074,"lo":-0.1278,"d":"2024-04","p":"Regno Unito"},
+{"id":"t2024stoccolma","n":"Stoccolma","la":59.3293,"lo":18.0686,"d":"2024-07","p":"Svezia"},
+{"id":"t1797798238864","n":"Friburgo in Brisgovia","la":47.9961,"lo":7.8494,"d":"2025-06-01","p":"Germania"}
 ]
