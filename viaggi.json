@@ -7,5 +7,6 @@
 {"id":"t2018londra","n":"Londra","la":51.5074,"lo":-0.1278,"d":"2018-06","p":"Regno Unito"},
 {"id":"t2024londra","n":"Londra","la":51.5074,"lo":-0.1278,"d":"2024-04","p":"Regno Unito"},
 {"id":"t2024stoccolma","n":"Stoccolma","la":59.3293,"lo":18.0686,"d":"2024-07","p":"Svezia"},
-{"id":"t1797798238864","n":"Friburgo in Brisgovia","la":47.9961,"lo":7.8494,"d":"2025-06-01","p":"Germania"}
+{"id":"t1797798238864","n":"Friburgo in Brisgovia","la":47.9961,"lo":7.8494,"d":"2025-06-01","p":"Germania"},
+{"id":"t1797798311958","n":"Monaco di Baviera","la":48.1371,"lo":11.5754,"d":"2026-07-23","p":"Germania"}
 ]
