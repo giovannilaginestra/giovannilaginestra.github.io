@@ -120,7 +120,7 @@ footer{margin-top:2rem;color:var(--soft);font-size:.95rem;font-style:italic;bord
 <label for="e-t">Titolo</label><input id="e-t" type="text" value="Una disuguaglianza elegante">
 <label for="e-r">Rubrica</label><select id="e-r"></select>
 <label for="e-g">Tag (separati da virgola)</label><input id="e-g" type="text" value="disuguaglianze, analisi">
-<label for="e-v">Voto (facoltativo, per film, locali e dischi)</label><input id="e-v" type="text" placeholder="4/5">
+<label for="e-v">Voto (facoltativo, per film, libri, locali e dischi)</label><input id="e-v" type="text" placeholder="4/5">
 <label for="e-b">Testo, con formule in LaTeX</label>
 <textarea id="e-b" spellcheck="false">Per ogni $x>0$ vale la disuguaglianza tra media aritmetica e geometrica:
 
@@ -152,7 +152,7 @@ Basta osservare che $\left(\sqrt{x}-\tfrac{1}{\sqrt{x}}\right)^2\ge 0$, cioè $x
 </div>
 <script>
 var R=String.raw;
-var rub=[{id:"pensieri",n:"Pensieri"},{id:"film",n:"Film"},{id:"problemi",n:"Matematica e fisica"},{id:"viaggi",n:"Viaggi e locali"},{id:"musica",n:"Musica"}];
+var rub=[{id:"pensieri",n:"Pensieri"},{id:"film",n:"Film"},{id:"libri",n:"Libri"},{id:"problemi",n:"Matematica e fisica"},{id:"viaggi",n:"Viaggi e locali"},{id:"musica",n:"Musica"}];
 var post=[];
 var KEY="quaderno-bozze";
 function carica(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return[]}}
